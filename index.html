@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOX Commerce Demo — نموذج متجر إلكتروني حي من تنفيذ FOX Agency</title>
+  <meta name="description" content="نموذج متجر إلكتروني حي متكامل من تنفيذ FOX Agency: سلة مشتريات، كوبونات خصم، شحن حسب المحافظة، دفع إنستاباي وفودافون كاش وCOD، ولوحة تحكم سحابية.">
+  <link rel="icon" href="./assets/fox-logo.jpg">
+  <link rel="stylesheet" href="./css/commerce.css">
+  <script src="./js/lucide.min.js"></script>
+</head>
+<body>
+
+  <div class="promo-bar">
+    جرّب كود الخصم <strong class="num">FOX15</strong> لخصم <strong>15%</strong> فوري • شحن مجاني للطلبات فوق <strong class="num">1,500</strong> ج.م • نموذج حي من تنفيذ <strong>FOX Agency</strong>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="brand">
+        <img src="./assets/fox-logo.jpg" alt="FOX" class="brand-logo">
+        <div>
+          <div class="brand-title"><span class="o">FOX</span> Commerce</div>
+          <div class="brand-sub">Live E-Commerce Store Demo • Powered by FOX Agency</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input id="q-search" type="text" placeholder="ابحث عن منتج (هودي، ساعة، سماعة، سنيكرز...)" oninput="renderProducts()">
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" onclick="toggleTheme()" title="تبديل المظهر">
+          <i data-lucide="sun-moon" width="16" height="16"></i>
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="openTrackModal()">
+          <i data-lucide="package-search" width="16" height="16"></i>
+          <span>تتبع طلبك</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="openCart()">
+          <i data-lucide="shopping-cart" width="16" height="16"></i>
+          <span>السلة</span>
+          <span class="cart-badge num" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-flex">
+      <div>
+        <span class="demo-pill"><i data-lucide="sparkles" width="14" height="14"></i> نموذج متجر حي من FOX Agency — يُسلّم لبراندك في 72 ساعة</span>
+        <h1>جرّب بنفسك تجربة الشراء الاحترافية في متاجر FOX Commerce</h1>
+        <p>متجر سريع ومصمم للموبايل، يدعم المقاسات والألوان، كوبونات الخصم، حساب الشحن حسب المحافظة، الدفع عند الاستلام وفودافون كاش وإنستاباي (وجاهز لربط Paymob & Kashier بالفيزا).</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20FOX%20Commerce%20Demo%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B2%D9%8A%D9%87%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" class="btn btn-wa">
+          <i data-lucide="message-circle" width="16" height="16"></i>
+          <span>عايز متجر زي ده لبراندك؟</span>
+        </a>
+        <a href="https://seka74.github.io/fox-agency/" target="_blank" class="btn btn-ghost">العودة لـ FOX Agency</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="cat-tabs" id="cat-tabs">
+      <button type="button" class="cat-tab active" data-c="all" onclick="setCat('all')">كل المنتجات</button>
+      <button type="button" class="cat-tab" data-c="fashion" onclick="setCat('fashion')">ملابس وأحذية</button>
+      <button type="button" class="cat-tab" data-c="watches" onclick="setCat('watches')">ساعات وشنط</button>
+      <button type="button" class="cat-tab" data-c="tech" onclick="setCat('tech')">إلكترونيات وسماعات</button>
+      <button type="button" class="cat-tab" data-c="bundles" onclick="setCat('bundles')">عروض الباقات</button>
+    </div>
+
+    <div class="prod-grid" id="prod-grid"></div>
+  </main>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="drawer-bg" id="cart-drawer" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="font-size:16px;font-weight:800;">سلة المشتريات</h3>
+        <button type="button" class="btn btn-ghost" style="padding:4px 10px;" onclick="closeCart()">×</button>
+      </div>
+      <div class="drawer-body" id="cart-items"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input id="coupon-inp" type="text" placeholder="كود الخصم (جرّب FOX15)" style="flex:1;padding:8px 10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-family:inherit;">
+          <button type="button" class="btn btn-ghost" onclick="applyCoupon()">تطبيق</button>
+        </div>
+        <div id="coupon-msg" style="font-size:12px;margin-bottom:8px;font-weight:700;"></div>
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;"><span>المجموع الفرعي:</span><strong class="num" id="c-sub">0 ج.م</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--success);margin-bottom:6px;" id="c-disc-row" hidden><span>الخصم:</span><strong class="num" id="c-disc">0 ج.م</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;padding-top:8px;border-top:1px solid var(--border);"><span>الإجمالي قبل الشحن:</span><strong class="num" style="color:var(--accent);" id="c-tot">0 ج.م</strong></div>
+        <button type="button" class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="openCheckout()">إتمام الطلب والدفع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-bg" id="checkout-modal" onclick="if(event.target===this) closeCheckout()">
+    <div class="modal-box" id="checkout-body"></div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-bg" id="track-modal" onclick="if(event.target===this) closeTrackModal()">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:17px;font-weight:800;">تتبع حالة طلبك</h3>
+        <button type="button" class="btn btn-ghost" style="padding:4px 10px;" onclick="closeTrackModal()">×</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="trk-code" class="num" placeholder="FC-XXXXXX" style="flex:1;padding:10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);">
+        <button type="button" class="btn btn-primary" onclick="doTrackOrder()">بحث</button>
+      </div>
+      <div id="trk-res" style="font-size:13.5px;"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>FOX Commerce Demo</strong> — أحد حلول التجارة الإلكترونية من <strong>FOX Agency</strong> (م / السيد علام)</div>
+      <div>جاهز لربط: <strong>Paymob • Kashier • Fawry • InstaPay • Bosta • FOX POS</strong></div>
+    </div>
+  </footer>
+
+  <script src="./js/commerce-cloud.js"></script>
+  <script src="./js/store.js"></script>
+</body>
+</html>
