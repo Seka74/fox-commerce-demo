@@ -426,13 +426,13 @@
   }
 
   function bindEvents() {
-    const savedTheme = localStorage.getItem('fox_mp_theme') || 'light';
+    const savedTheme = localStorage.getItem('fox_mp_theme_v8') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     setThemeIcon(savedTheme);
     $('themeBtn').addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('fox_mp_theme', next);
+      localStorage.setItem('fox_mp_theme_v8', next);
       setThemeIcon(next);
     });
 
