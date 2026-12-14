@@ -1,132 +1,410 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FOX Commerce Demo — نموذج متجر إلكتروني حي من تنفيذ FOX Agency</title>
-  <meta name="description" content="نموذج متجر إلكتروني حي متكامل من تنفيذ FOX Agency: سلة مشتريات، كوبونات خصم، شحن حسب المحافظة، دفع إنستاباي وفودافون كاش وCOD، ولوحة تحكم سحابية.">
-  <link rel="icon" href="./assets/fox-logo.jpg">
-  <link rel="stylesheet" href="./css/commerce.css">
-  <script src="./js/lucide.min.js"></script>
-  <link rel="stylesheet" href="./css/fox-pro-theme.css?v=4.0">
-  <script src="./js/fox-bg-icons.js?v=4.0"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOX Market | متجر فوكس الرسمي — تسوق أونلاين بتجربة عالمية</title>
+  <meta name="description" content="متجر FOX Market الرسمي للتسوق أونلاين في مصر — أزياء، ساعات ذكية، إلكترونيات وباقات VIP بتوصيل FOX Express ودفع عند الاستلام وفودافون كاش وإنستا باي." />
+  <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
+  <link rel="stylesheet" href="./css/marketplace.css?v=5.0" />
 </head>
 <body>
 
-  <div class="promo-bar">
-    جرّب كود الخصم <strong class="num">FOX15</strong> لخصم <strong>15%</strong> فوري • شحن مجاني للطلبات فوق <strong class="num">1,500</strong> ج.م • نموذج حي من تنفيذ <strong>FOX Agency</strong>
-  </div>
+  <!-- ===== 2-ROW AMAZON / NOON GRADE HEADER ===== -->
+  <header class="mp-header">
+    <div class="container">
+      <div class="mp-row1">
+        <a class="brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <img src="./assets/fox-logo.jpg" alt="FOX Market" />
+          <div>
+            <div class="brand-title">FOX <span>MARKET</span></div>
+            <div class="brand-sub">تجربة تسوق عالمية • فوكس كوميرس</div>
+          </div>
+        </a>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="./" class="brand">
-        <img src="./assets/fox-logo.jpg" alt="FOX" class="brand-logo">
-        <div>
-          <div class="brand-title"><span class="o">FOX</span> Commerce</div>
-          <div class="brand-sub">Live E-Commerce Store Demo • Powered by FOX Agency</div>
+        <button class="deliver-btn" id="deliverBtn" type="button" title="اختر محافظة التوصيل">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <small>التوصيل إلى</small>
+            <strong id="deliverGovLabel">القاهرة والجيزة ▾</strong>
+          </div>
+        </button>
+
+        <div class="mega-search" id="megaSearchWrap">
+          <select id="searchCat" aria-label="اختر القسم">
+            <option value="all">كل الأقسام</option>
+            <option value="fashion">أزياء وموضة</option>
+            <option value="tech">إلكترونيات</option>
+            <option value="watches">ساعات وشنط</option>
+            <option value="shoes">أحذية رياضية</option>
+            <option value="bundles">باقات VIP</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="ابحث عن هودي، ساعة AMOLED، سماعة، سنيكرز..." autocomplete="off" />
+          <button class="mega-search-btn" id="searchBtn" type="button" aria-label="بحث">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <div class="search-suggest" id="searchSuggest"></div>
         </div>
-      </a>
 
-      <div class="search-box">
-        <input id="q-search" type="text" placeholder="ابحث عن منتج (هودي، ساعة، سماعة، سنيكرز...)" oninput="renderProducts()">
-      </div>
-
-      <div class="nav-actions">
-        <button type="button" class="btn btn-ghost" onclick="toggleTheme()" title="تبديل المظهر">
-          <i data-lucide="sun-moon" width="16" height="16"></i>
-        </button>
-        <button type="button" class="btn btn-ghost" onclick="openTrackModal()">
-          <i data-lucide="package-search" width="16" height="16"></i>
-          <span>تتبع طلبك</span>
-        </button>
-        <button type="button" class="btn btn-primary" onclick="openCart()">
-          <i data-lucide="shopping-cart" width="16" height="16"></i>
-          <span>السلة</span>
-          <span class="cart-badge num" id="cart-count">0</span>
-        </button>
+        <div class="mp-actions">
+          <button class="hdr-btn" id="wishOpenBtn" type="button" title="المفضلة">
+            <span>♥</span>
+            <span class="hdr-badge num" id="wishBadge">0</span>
+          </button>
+          <button class="hdr-btn" id="trackOpenBtn" type="button">
+            <span>تتبع طلبك</span>
+          </button>
+          <button class="hdr-btn" id="themeBtn" type="button" title="تبديل المظهر الفاتح/الداكن">🌙</button>
+          <button class="hdr-btn cart" id="cartOpenBtn" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>السلة</span>
+            <span class="hdr-badge num" id="cartBadge">0</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <!-- Row 2: Department Mega-Nav -->
+    <nav class="mp-subnav">
+      <div class="container mp-subnav-inner" id="deptNav">
+        <button class="dept-link active" data-cat="all">☰ كل الأقسام</button>
+        <button class="dept-link" data-cat="flash">🔥 عروض فلاش اليوم</button>
+        <button class="dept-link" data-cat="fashion">👕 أزياء وموضة</button>
+        <button class="dept-link" data-cat="tech">🎧 إلكترونيات وصوتيات</button>
+        <button class="dept-link" data-cat="watches">⌚ ساعات وشنط بيزنس</button>
+        <button class="dept-link" data-cat="shoes">👟 أحذية رياضية</button>
+        <button class="dept-link" data-cat="bundles">🎁 باقات التوفير VIP</button>
+        <a class="dept-link" href="https://seka74.github.io/fox-commerce-admin/" target="_blank" style="margin-right:auto;color:#FBBF24;text-decoration:none">⚙️ لوحة تحكم المتجر</a>
+        <a class="dept-link" href="https://seka74.github.io/fox-agency/" target="_blank" style="color:#38BDF8;text-decoration:none">🦊 FOX Agency</a>
+      </div>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="container hero-flex">
+  <main class="container" id="top">
+
+    <!-- ===== HERO CAROUSEL + SIDE PROMO CARDS ===== -->
+    <section class="hero-sec">
+      <div class="hero-layout">
+        <div class="carousel" id="heroCarousel">
+          <div class="slide active">
+            <div class="slide-copy">
+              <span class="slide-tag">⚡ عروض FOX EXPRESS 2026</span>
+              <h1>ساعات AMOLED وإلكترونيات أصلية بخصم حتى <span class="num">25%</span></h1>
+              <p>استمتع بتوصيل سريع 24–48 ساعة لكل محافظات مصر، ومعاينة قبل الاستلام وضمان استبدال 12 شهر.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="FOX_STORE.openProduct('prd-watch-03')">تصفح الساعة الذكية</button>
+                <button class="btn btn-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)" onclick="document.getElementById('flashSection').scrollIntoView({behavior:'smooth'})">🔥 عروض فلاش اليوم</button>
+              </div>
+            </div>
+            <img class="slide-img" src="./assets/products/watch.jpg" alt="ساعة ذكية FOX Pro AMOLED" />
+          </div>
+
+          <div class="slide">
+            <div class="slide-copy">
+              <span class="slide-tag">🧥 تشكيلة الشتاء 2026</span>
+              <h1>هودي Oversized وجواكيت ضد الماء بخامات فاخرة</h1>
+              <p>قطن ميلتون ثقيل 380 GSM وجواكيت بامب ووتر بروف بتقفيل مصانع احترافي ومقاسات حتى XXL.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="FOX_STORE.selectCategory('fashion')">تسوق قسم الأزياء</button>
+                <button class="btn btn-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)" onclick="FOX_STORE.openProduct('prd-hoodie-01')">عرض الهودي الأكثر مبيعاً</button>
+              </div>
+            </div>
+            <img class="slide-img" src="./assets/products/hoodie.jpg" alt="هودي FOX Oversized" />
+          </div>
+
+          <div class="slide">
+            <div class="slide-copy">
+              <span class="slide-tag">🎁 باقة التوفير VIP</span>
+              <h1>باقة الأناقة الذكية: وفر <span class="num">500</span> ج.م + شحن مجاني!</h1>
+              <p>ساعة FOX Pro AMOLED + سماعة FOX Air Pro عزل ضوضاء ANC في بوكس هدايا فاخر.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" onclick="FOX_STORE.openProduct('prd-bundle-08')">اطلب باقة VIP الآن</button>
+              </div>
+            </div>
+            <img class="slide-img" src="./assets/products/bundle.jpg" alt="باقة الأناقة الذكية VIP" />
+          </div>
+
+          <div class="car-dots" id="carDots">
+            <button class="car-dot active" data-idx="0" aria-label="شريحة 1"></button>
+            <button class="car-dot" data-idx="1" aria-label="شريحة 2"></button>
+            <button class="car-dot" data-idx="2" aria-label="شريحة 3"></button>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="side-promo">
+            <div>
+              <span style="display:inline-block;background:rgba(234,88,12,.12);color:var(--accent);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;margin-bottom:6px">كوبون حصري</span>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px">خصم إضافي <span class="num">15%</span> على سلتك</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:9px">استخدم كود <strong class="num" style="color:var(--accent)">FOX15</strong> أو <strong class="num" style="color:var(--accent)">FOX100</strong></p>
+              <button class="btn btn-ghost" style="padding:5px 11px;font-size:12px" onclick="FOX_STORE.copyCoupon('FOX15')">📋 نسخ كود FOX15</button>
+            </div>
+            <img src="./assets/products/earbuds.jpg" alt="سماعة لاسلكية ANC" />
+          </div>
+
+          <div class="side-promo">
+            <div>
+              <span style="display:inline-block;background:rgba(13,148,136,.12);color:var(--teal);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px;margin-bottom:6px">شحن مجاني</span>
+              <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px">شحن مجاني للطلبات فوق <span class="num">1,500</span> ج.م</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin-bottom:9px">توصيل سريع 24–48 ساعة لكل المحافظات</p>
+              <button class="btn btn-primary" style="padding:5px 11px;font-size:12px" onclick="FOX_STORE.openProduct('prd-sneaker-05')">تسوق السنيكرز</button>
+            </div>
+            <img src="./assets/products/sneaker.jpg" alt="سنيكرز رياضي طبي" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TRUST STRIP ===== -->
+    <section class="trust-bar">
+      <div class="trust-pill">
+        <span style="font-size:22px">⚡</span>
+        <div><strong>توصيل FOX Express</strong><span>خلال 24–48 ساعة لجميع المحافظات</span></div>
+      </div>
+      <div class="trust-pill">
+        <span style="font-size:22px">💳</span>
+        <div><strong>دفع مرن وآمن 100%</strong><span>عند الاستلام • فودافون كاش • إنستا باي</span></div>
+      </div>
+      <div class="trust-pill">
+        <span style="font-size:22px">🔄</span>
+        <div><strong>استبدال واسترجاع سهل</strong><span>خلال 14 يوم بدون أي تعقيد</span></div>
+      </div>
+      <div class="trust-pill">
+        <span style="font-size:22px">🛡️</span>
+        <div><strong>ضمان فوكس الأصلي</strong><span>معاينة المنتج قبل الدفع والاستلام</span></div>
+      </div>
+    </section>
+
+    <!-- ===== FLASH DEALS RAIL ===== -->
+    <section class="flash-box" id="flashSection">
+      <div class="flash-head">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <h2 style="font-size:19px;font-weight:800">🔥 عروض فلاش اليوم — كميات محدودة</h2>
+          <span class="flash-timer num" id="flashTimer">ينتهي خلال 04:59:59</span>
+        </div>
+        <button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px" onclick="FOX_STORE.selectCategory('flash')">عرض كل عروض الفلاش ←</button>
+      </div>
+      <div class="flash-rail" id="flashRail">
+        <div style="padding:20px;color:var(--text-muted)">جاري تحميل عروض الفلاش...</div>
+      </div>
+    </section>
+
+    <!-- ===== MARKETPLACE SIDEBAR + PRODUCT GRID ===== -->
+    <section class="mp-layout" id="catalogSection">
+      <aside class="filter-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:16px;font-weight:800">تصفية النتائج</h3>
+          <button id="resetFiltersBtn" type="button" style="background:none;border:none;color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">إعادة ضبط</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>الأقسام</h4>
+          <label class="filter-opt"><input type="radio" name="fCat" value="all" checked /> كل المنتجات</label>
+          <label class="filter-opt"><input type="radio" name="fCat" value="fashion" /> أزياء وموضة</label>
+          <label class="filter-opt"><input type="radio" name="fCat" value="tech" /> إلكترونيات وصوتيات</label>
+          <label class="filter-opt"><input type="radio" name="fCat" value="watches" /> ساعات وشنط بيزنس</label>
+          <label class="filter-opt"><input type="radio" name="fCat" value="shoes" /> أحذية رياضية</label>
+          <label class="filter-opt"><input type="radio" name="fCat" value="bundles" /> باقات التوفير VIP</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>نطاق السعر (ج.م)</h4>
+          <label class="filter-opt"><input type="radio" name="fPrice" value="all" checked /> جميع الأسعار</label>
+          <label class="filter-opt"><input type="radio" name="fPrice" value="under800" /> أقل من <span class="num">800</span> ج.م</label>
+          <label class="filter-opt"><input type="radio" name="fPrice" value="800to1500" /> من <span class="num">800</span> إلى <span class="num">1,500</span> ج.م</label>
+          <label class="filter-opt"><input type="radio" name="fPrice" value="over1500" /> أكثر من <span class="num">1,500</span> ج.م</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>تقييم العملاء</h4>
+          <label class="filter-opt"><input type="radio" name="fRate" value="0" checked /> كل التقييمات</label>
+          <label class="filter-opt"><input type="radio" name="fRate" value="4.8" /> ★ <span class="num">4.8</span> فأعلى</label>
+          <label class="filter-opt"><input type="radio" name="fRate" value="4.9" /> ★ <span class="num">4.9</span> فأعلى</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>مزايا خاصة</h4>
+          <label class="filter-opt"><input type="checkbox" id="fFlashOnly" /> 🔥 عروض الفلاش فقط</label>
+        </div>
+      </aside>
+
       <div>
-        <span class="demo-pill"><i data-lucide="sparkles" width="14" height="14"></i> نموذج متجر حي من FOX Agency — يُسلّم لبراندك في 72 ساعة</span>
-        <h1>جرّب بنفسك تجربة الشراء الاحترافية في متاجر FOX Commerce</h1>
-        <p>متجر سريع ومصمم للموبايل، يدعم المقاسات والألوان، كوبونات الخصم، حساب الشحن حسب المحافظة، الدفع عند الاستلام وفودافون كاش وإنستاباي (وجاهز لربط Paymob & Kashier بالفيزا).</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="https://wa.me/201558565832?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%81%D8%AA%20FOX%20Commerce%20Demo%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B2%D9%8A%D9%87%20%D9%84%D8%A8%D8%B1%D8%A7%D9%86%D8%AF%D9%8A" target="_blank" class="btn btn-wa">
-          <i data-lucide="message-circle" width="16" height="16"></i>
-          <span>عايز متجر زي ده لبراندك؟</span>
-        </a>
-        <a href="https://seka74.github.io/fox-agency/" target="_blank" class="btn btn-ghost">العودة لـ FOX Agency</a>
-      </div>
-    </div>
-  </section>
+        <div class="grid-toolbar">
+          <div style="font-size:13.5px;font-weight:700" id="resultsCount">جاري تحميل المنتجات...</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <label for="sortSelect" style="font-size:12.5px;color:var(--text-muted);font-weight:700">ترتيب حسب:</label>
+            <select id="sortSelect">
+              <option value="featured">الأكثر مبيعاً</option>
+              <option value="price_asc">السعر: من الأقل للأعلى</option>
+              <option value="price_desc">السعر: من الأعلى للأقل</option>
+              <option value="discount">أعلى نسبة خصم</option>
+              <option value="rating">أعلى تقييم</option>
+            </select>
+          </div>
+        </div>
 
-  <main class="container">
-    <div class="cat-tabs" id="cat-tabs">
-      <button type="button" class="cat-tab active" data-c="all" onclick="setCat('all')">كل المنتجات</button>
-      <button type="button" class="cat-tab" data-c="fashion" onclick="setCat('fashion')">ملابس وأحذية</button>
-      <button type="button" class="cat-tab" data-c="watches" onclick="setCat('watches')">ساعات وشنط</button>
-      <button type="button" class="cat-tab" data-c="tech" onclick="setCat('tech')">إلكترونيات وسماعات</button>
-      <button type="button" class="cat-tab" data-c="bundles" onclick="setCat('bundles')">عروض الباقات</button>
-    </div>
+        <div class="prod-grid" id="prodGrid"></div>
+      </div>
+    </section>
 
-    <div class="prod-grid" id="prod-grid"></div>
   </main>
 
-  <!-- Slide-Out Cart Drawer -->
-  <div class="drawer-bg" id="cart-drawer" onclick="if(event.target===this) closeCart()">
-    <div class="drawer">
-      <div class="drawer-head">
-        <h3 style="font-size:16px;font-weight:800;">سلة المشتريات</h3>
-        <button type="button" class="btn btn-ghost" style="padding:4px 10px;" onclick="closeCart()">×</button>
-      </div>
-      <div class="drawer-body" id="cart-items"></div>
-      <div class="drawer-foot">
-        <div style="display:flex;gap:6px;margin-bottom:10px;">
-          <input id="coupon-inp" type="text" placeholder="كود الخصم (جرّب FOX15)" style="flex:1;padding:8px 10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-family:inherit;">
-          <button type="button" class="btn btn-ghost" onclick="applyCoupon()">تطبيق</button>
-        </div>
-        <div id="coupon-msg" style="font-size:12px;margin-bottom:8px;font-weight:700;"></div>
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;"><span>المجموع الفرعي:</span><strong class="num" id="c-sub">0 ج.م</strong></div>
-        <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--success);margin-bottom:6px;" id="c-disc-row" hidden><span>الخصم:</span><strong class="num" id="c-disc">0 ج.م</strong></div>
-        <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;padding-top:8px;border-top:1px solid var(--border);"><span>الإجمالي قبل الشحن:</span><strong class="num" style="color:var(--accent);" id="c-tot">0 ج.م</strong></div>
-        <button type="button" class="btn btn-primary" style="width:100%;padding:12px;font-size:15px;" onclick="openCheckout()">إتمام الطلب والدفع</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Checkout Modal -->
-  <div class="modal-bg" id="checkout-modal" onclick="if(event.target===this) closeCheckout()">
-    <div class="modal-box" id="checkout-body"></div>
-  </div>
-
-  <!-- Track Order Modal -->
-  <div class="modal-bg" id="track-modal" onclick="if(event.target===this) closeTrackModal()">
-    <div class="modal-box" style="max-width:440px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="font-size:17px;font-weight:800;">تتبع حالة طلبك</h3>
-        <button type="button" class="btn btn-ghost" style="padding:4px 10px;" onclick="closeTrackModal()">×</button>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input id="trk-code" class="num" placeholder="FC-XXXXXX" style="flex:1;padding:10px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);">
-        <button type="button" class="btn btn-primary" onclick="doTrackOrder()">بحث</button>
-      </div>
-      <div id="trk-res" style="font-size:13.5px;"></div>
-    </div>
-  </div>
-
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <div><strong>FOX Commerce Demo</strong> — أحد حلول التجارة الإلكترونية من <strong>FOX Agency</strong> (م / السيد علام)</div>
-      <div>جاهز لربط: <strong>Paymob • Kashier • Fawry • InstaPay • Bosta • FOX POS</strong></div>
+    <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-bottom:22px">
+      <div>
+        <div class="brand-title" style="margin-bottom:8px">FOX <span>MARKET</span></div>
+        <p style="font-size:12.5px;color:#94A3B8;line-height:1.7">نموذج حي لمتجر إلكتروني بمستوى أمازون ونون من تطوير <strong>FOX Agency</strong> — مربوط سحابياً بـ Firebase Firestore ولوحة تحكم شاملة للمنتجات والكوبونات والطلبات.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:10px;font-size:14.5px">وسائل الدفع المعتمدة</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px">
+          <span style="background:rgba(255,255,255,.08);padding:4px 9px;border-radius:5px">الدفع عند الاستلام</span>
+          <span style="background:rgba(255,255,255,.08);padding:4px 9px;border-radius:5px">Vodafone Cash</span>
+          <span style="background:rgba(255,255,255,.08);padding:4px 9px;border-radius:5px">InstaPay</span>
+          <span style="background:rgba(255,255,255,.08);padding:4px 9px;border-radius:5px">Paymob / Kashier Ready</span>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:#fff;margin-bottom:10px;font-size:14.5px">عايز متجر زي ده لبراندك؟</h4>
+        <p style="font-size:12.5px;color:#94A3B8;margin-bottom:10px">تواصل مع م / السيد علام لتصميم متجرك الخاص بهويتك وبوابات الدفع.</p>
+        <a class="btn btn-wa" href="https://wa.me/201558565832?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20FOX%20Agency%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%AA%D8%AC%D8%B1%20FOX%20Market%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A8%D9%86%D9%81%D8%B3%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9" target="_blank">💬 اطلب متجرك عبر واتساب</a>
+      </div>
+    </div>
+    <div class="container" style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#94A3B8">
+      <span>© <span class="num">2026</span> FOX Agency • FOX Commerce Platform — جميع الحقوق محفوظة</span>
+      <span>واتساب المبيعات: <strong class="num" style="color:#fff">01558565832</strong></span>
     </div>
   </footer>
 
-  <script src="./js/commerce-cloud.js"></script>
-  <script src="./js/store.js"></script>
+  <!-- ===== SLIDE-OUT CART DRAWER ===== -->
+  <div class="drawer-bg" id="cartDrawerBg">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="font-size:17px;font-weight:800">🛒 سلة المشتريات (<span class="num" id="cartHeadCount">0</span>)</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_STORE.closeDrawers()">✕</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;gap:7px;margin-bottom:11px">
+          <input id="couponInput" type="text" placeholder="كود الخصم (جرب FOX15 أو FOX100)" style="flex:1;padding:9px 11px;border-radius:7px;border:1.5px solid var(--border-strong);background:var(--surface);color:var(--text);font-family:inherit;font-size:13px" />
+          <button class="btn btn-ghost" id="applyCouponBtn" type="button">تطبيق</button>
+        </div>
+        <div id="couponMsg" style="font-size:12px;margin-bottom:8px;font-weight:700"></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--text-muted)">
+          <span>المجموع الفرعي:</span><strong class="num" id="cartSub">0 ج.م</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--success)" id="cartDiscRow" hidden>
+          <span>خصم الكوبون:</span><strong class="num" id="cartDisc">-0 ج.م</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;color:var(--text-muted)">
+          <span>الشحن (<span id="cartGovName">القاهرة والجيزة</span>):</span><strong class="num" id="cartShip">60 ج.م</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding-top:8px;border-top:1px solid var(--border);margin-bottom:12px">
+          <span>الإجمالي النهائي:</span><span class="num" style="color:var(--accent)" id="cartTotal">0 ج.م</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px" id="goCheckoutBtn" type="button">إتمام الطلب الآن ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WISHLIST DRAWER ===== -->
+  <div class="drawer-bg" id="wishDrawerBg">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3 style="font-size:17px;font-weight:800">♥ قائمة المفضلة</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_STORE.closeDrawers()">✕</button>
+      </div>
+      <div class="drawer-body" id="wishBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== FULL PRODUCT DETAILS MODAL (PDP) ===== -->
+  <div class="modal-bg" id="pdpModalBg">
+    <div class="modal-box" id="pdpModalContent"></div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal-bg" id="checkoutModalBg">
+    <div class="modal-box" style="max-width:600px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="font-size:18px;font-weight:800">📦 إتمام الطلب الآمن</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_STORE.closeModals()">✕</button>
+      </div>
+      <form id="checkoutForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>الاسم بالكامل *</label><input id="coName" required placeholder="مثال: أحمد محمد علي" /></div>
+          <div class="field"><label>رقم الموبايل (واتساب) *</label><input id="coPhone" required placeholder="01xxxxxxxxx" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label>المحافظة *</label>
+            <select id="coGov">
+              <option value="القاهرة والجيزة|60">القاهرة والجيزة (60 ج.م)</option>
+              <option value="الإسكندرية والدلتا|75">الإسكندرية والدلتا (75 ج.م)</option>
+              <option value="مدن القناة والصعيد|90">مدن القناة والصعيد (90 ج.م)</option>
+            </select>
+          </div>
+          <div class="field"><label>العنوان التفصيلي *</label><input id="coAddr" required placeholder="الشارع، رقم العمارة، الدور..." /></div>
+        </div>
+        <div class="field"><label>ملاحظات للمندوب (اختياري)</label><input id="coNotes" placeholder="مثال: التواصل قبل الوصول بنصف ساعة" /></div>
+
+        <label style="display:block;font-size:12.5px;font-weight:700;margin-bottom:7px">اختر طريقة الدفع:</label>
+        <div class="pay-opts" id="payOpts">
+          <div class="pay-opt active" data-pay="cod">💵 عند الاستلام<div style="font-size:10.5px;color:var(--text-muted);font-weight:500">معاينة قبل الدفع</div></div>
+          <div class="pay-opt" data-pay="vfcash">🔴 فودافون كاش<div style="font-size:10.5px;color:var(--text-muted);font-weight:500" class="num">01055376782</div></div>
+          <div class="pay-opt" data-pay="instapay">🟣 إنستا باي<div style="font-size:10.5px;color:var(--text-muted);font-weight:500">تحويل فوري IPN</div></div>
+        </div>
+        <div id="payHint" style="background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:13px;color:var(--text-muted)">
+          الدفع نقداً لمندوب FOX Express عند استلام ومعاينة الأوردر.
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border-strong);margin-bottom:13px">
+          <span style="font-weight:700">الإجمالي المطلوب:</span>
+          <strong class="num" style="font-size:19px;color:var(--accent)" id="coFinalTotal">0 ج.م</strong>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;padding:12px;font-size:15px" type="submit" id="coSubmitBtn">✅ تأكيد الطلب وإرساله الآن</button>
+      </form>
+      <div id="coSuccessBox" style="display:none;text-align:center;padding:16px 6px"></div>
+    </div>
+  </div>
+
+  <!-- ===== GOVERNORATE PICKER MODAL ===== -->
+  <div class="modal-bg" id="govModalBg">
+    <div class="modal-box" style="max-width:420px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:16.5px;font-weight:800">📍 اختر محافظة التوصيل</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_STORE.closeModals()">✕</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px">تُحسب تكلفة الشحن تلقائياً (ومجاناً للطلبات فوق <span class="num">1,500</span> ج.م).</p>
+      <div style="display:flex;flex-direction:column;gap:8px" id="govChoices">
+        <button class="btn btn-ghost" style="justify-content:space-between" onclick="FOX_STORE.setGov('القاهرة والجيزة',60)"><span>القاهرة والجيزة (24 ساعة)</span><strong class="num">60 ج.م</strong></button>
+        <button class="btn btn-ghost" style="justify-content:space-between" onclick="FOX_STORE.setGov('الإسكندرية والدلتا',75)"><span>الإسكندرية والدلتا (48 ساعة)</span><strong class="num">75 ج.م</strong></button>
+        <button class="btn btn-ghost" style="justify-content:space-between" onclick="FOX_STORE.setGov('مدن القناة والصعيد',90)"><span>مدن القناة والصعيد (48–72 ساعة)</span><strong class="num">90 ج.م</strong></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TRACK ORDER MODAL ===== -->
+  <div class="modal-bg" id="trackModalBg">
+    <div class="modal-box" style="max-width:480px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="font-size:17px;font-weight:800">🔍 تتبع حالة طلبك</h3>
+        <button class="btn btn-ghost" style="padding:4px 10px" onclick="FOX_STORE.closeModals()">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <input id="trackCodeInput" placeholder="أدخل كود الطلب مثال: FC-A1B2C3" style="flex:1;padding:10px 12px;border-radius:7px;border:1.5px solid var(--border-strong);background:var(--surface-2);color:var(--text);font-family:inherit" />
+        <button class="btn btn-primary" id="trackSearchBtn" type="button">بحث</button>
+      </div>
+      <div id="trackResult" style="font-size:13px;color:var(--text-muted)">أدخل رقم الطلب الذي وصلك بعد التأكيد لمعرفة حالته المباشرة من السحابة.</div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" style="position:fixed;bottom:22px;left:22px;z-index:200;background:#0F172A;color:#fff;padding:11px 18px;border-radius:8px;border-right:4px solid #F97316;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none"></div>
+
+  <script src="./js/commerce-cloud.js?v=5.0"></script>
+  <script src="./js/store.js?v=5.0"></script>
 </body>
 </html>
