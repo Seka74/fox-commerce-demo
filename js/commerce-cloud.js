@@ -1,6 +1,5 @@
 /**
- * FOX Commerce Demo — Real-Time Firebase Firestore Cloud Bridge
- * Collections: fox_commerce_products, fox_commerce_orders, fox_commerce_coupons
+ * FOX Commerce — Amazon/Noon-Grade Marketplace Cloud Bridge (Firebase Firestore)
  */
 (function () {
   'use strict';
@@ -10,68 +9,84 @@
 
   const SEED_PRODUCTS = [
     {
-      id: 'prd-hoodie-01', category: 'fashion', badge: 'الأكثر مبيعاً',
-      name: 'هودي FOX Oversized قطن ميلتون ثقيل',
+      id: 'prd-hoodie-01', category: 'fashion', badge: 'الأكثر مبيعاً', flash: true,
+      name: 'هودي FOX Oversized قطن ميلتون ثقيل — أسود مطفي',
+      brand: 'FOX Wear', rating: 4.9, reviews: 248, sold: 620,
       price: 690, old_price: 890, stock: 24,
       sizes: ['M', 'L', 'XL', 'XXL'], colors: ['أسود مطفي', 'رمادي فحمي', 'أوف وايت'],
-      desc: 'خامة قطن ميلتون 100% مبطن شتوي عالي الجودة مع طباعة فينيل حراري لا تتأثر بالغسيل.',
-      visual: 'hoodie', active: 1, sort_order: 1
+      desc: 'خامة قطن ميلتون 100% مبطن شتوي عالي الجودة مع طباعة فينيل حراري وتقفيل احترافي لا يتأثر بالغسيل.',
+      specs: [['الخامة', 'قطن ميلتون 100% (380 GSM)'], ['القصة', 'Oversized عصري'], ['الضمان', 'استبدال مجاني خلال 14 يوم']],
+      visual: 'hoodie', image_url: './assets/products/hoodie.jpg', active: 1, sort_order: 1
     },
     {
-      id: 'prd-jacket-02', category: 'fashion', badge: 'خصم 20%',
+      id: 'prd-watch-03', category: 'watches', badge: 'جديد 2026', flash: true,
+      name: 'ساعة ذكية FOX Pro AMOLED تيتانيوم + مكالمات بلوتوث',
+      brand: 'FOX Tech', rating: 4.9, reviews: 312, sold: 540,
+      price: 1490, old_price: 1850, stock: 9,
+      sizes: ['45mm', '49mm'], colors: ['تيتانيوم', 'أسود مطفي'],
+      desc: 'شاشة AMOLED فائقة السطوع، مقاومة للماء IP68، بطارية تدوم 7 أيام، قياس نبضات القلب والأكسجين ومكالمات بلوتوث واضحة.',
+      specs: [['الشاشة', '2.02" AMOLED 60Hz'], ['مقاومة الماء', 'IP68'], ['البطارية', 'حتى 7 أيام تشغيل'], ['الضمان', 'ضمان 12 شهر استبدال']],
+      visual: 'watch', image_url: './assets/products/watch.jpg', active: 1, sort_order: 2
+    },
+    {
+      id: 'prd-buds-04', category: 'tech', badge: 'عزل ضوضاء ANC', flash: true,
+      name: 'سماعة لاسلكية FOX Air Pro عزل ضوضاء نشط + شحن سريع',
+      brand: 'FOX Audio', rating: 4.8, reviews: 189, sold: 480,
+      price: 950, old_price: 1250, stock: 14,
+      sizes: ['Standard'], colors: ['أسود مطفي', 'أبيض لؤلؤي'],
+      desc: 'صوت ستيريو نقي بـ Bass عميق، مايك مزدوج ENC للمكالمات الواضحة في الزحمة، وبطارية حتى 30 ساعة مع العلبة.',
+      specs: [['عزل الضوضاء', 'Active ANC + ENC'], ['البلوتوث', 'Bluetooth 5.3'], ['البطارية', '30 ساعة مع العلبة'], ['الشحن', 'USB Type-C سريع']],
+      visual: 'earbuds', image_url: './assets/products/earbuds.jpg', active: 1, sort_order: 3
+    },
+    {
+      id: 'prd-sneaker-05', category: 'shoes', badge: 'راحة فائقة', flash: true,
+      name: 'سنيكرز رياضي خفيف نعل طبي ميموري فوم — أسود × برتقالي',
+      brand: 'FOX Sport', rating: 4.8, reviews: 164, sold: 390,
+      price: 850, old_price: 1050, stock: 11,
+      sizes: ['41', '42', '43', '44', '45'], colors: ['أسود × برتقالي', 'أبيض × رمادي'],
+      desc: 'تصميم عصري فائق الخفة مناسب للمشي اليومي والجيم بنعل ميموري فوم ممتص للصدمات وتهوية شبكية ممتازة.',
+      specs: [['النعل', 'Memory Foam طبي مرن'], ['التهوية', 'شبك Mesh رياضي'], ['الاستخدام', 'يومي / جيم / جري']],
+      visual: 'sneaker', image_url: './assets/products/sneaker.jpg', active: 1, sort_order: 4
+    },
+    {
+      id: 'prd-jacket-02', category: 'fashion', badge: 'خصم 21%', flash: false,
       name: 'جاكيت بامب شتوي ضد الماء — إصدار محدود',
+      brand: 'FOX Wear', rating: 4.7, reviews: 126, sold: 270,
       price: 1150, old_price: 1450, stock: 12,
       sizes: ['L', 'XL', 'XXL'], colors: ['أسود', 'كحلي غامق', 'زيتي'],
-      desc: 'جاكيت بامب ووتر بروف خفيف الوزن بتدفئة عالية وجيوب بسوستة محكمة.',
-      visual: 'jacket', active: 1, sort_order: 2
+      desc: 'جاكيت بامب ووتر بروف خفيف الوزن بتدفئة فايبر حراري عالية وجيوب جانبية وداخلية بسوستة محكمة.',
+      specs: [['الحماية', 'مقاوم للماء والرياح'], ['البطانة', 'فايبر حراري خفيف'], ['الجيوب', '3 جيوب بسوستة']],
+      visual: 'jacket', image_url: './assets/products/jacket.jpg', active: 1, sort_order: 5
     },
     {
-      id: 'prd-watch-03', category: 'watches', badge: 'جديد 2026',
-      name: 'ساعة ذكية FOX Pro AMOLED + مكالمات بلوتوث',
-      price: 1490, old_price: 1850, stock: 18,
-      sizes: ['45mm', '49mm'], colors: ['تيتانيوم', 'أسود مطفي'],
-      desc: 'شاشة AMOLED فائقة الوضوح، مقاومة للماء IP68، بطارية تدوم 7 أيام، وقياس نبضات القلب.',
-      visual: 'watch', active: 1, sort_order: 3
-    },
-    {
-      id: 'prd-buds-04', category: 'tech', badge: 'عزل ضوضاء ANC',
-      name: 'سماعة لاسلكية FOX Air Pro عزل ضوضاء نشط',
-      price: 950, old_price: 1250, stock: 30,
-      sizes: ['Standard'], colors: ['أبيض لؤلؤي', 'أسود مطفي'],
-      desc: 'صوت نقي بـ Bass عميق، مايك مزدوج للمكالمات الواضحة، وشحن سريع Type-C حتى 30 ساعة.',
-      visual: 'earbuds', active: 1, sort_order: 4
-    },
-    {
-      id: 'prd-sneaker-05', category: 'fashion', badge: 'راحة فائقة',
-      name: 'سنيكرز رياضي خفيف نعل طبي ميموري فوم',
-      price: 850, old_price: 1050, stock: 15,
-      sizes: ['41', '42', '43', '44', '45'], colors: ['أسود × برتقالي', 'أبيض × رمادي'],
-      desc: 'تصميم عصري مناسب للمشي اليومي والجيم بنعل مرن ممتص للصدمات وتهوية ممتازة.',
-      visual: 'sneaker', active: 1, sort_order: 5
-    },
-    {
-      id: 'prd-power-06', category: 'tech', badge: 'شحن سريع 22.5W',
-      name: 'باور بانك 20,000mAh شاشة ديجيتال + كابلات مدمجة',
+      id: 'prd-power-06', category: 'tech', badge: 'شحن سريع 22.5W', flash: false,
+      name: 'باور بانك 20,000mAh شاشة ديجيتال + شحن سريع PD',
+      brand: 'FOX Tech', rating: 4.9, reviews: 205, sold: 510,
       price: 780, old_price: 980, stock: 22,
-      sizes: ['20000mAh'], colors: ['أسود', 'كحلي'],
-      desc: 'يدعم الشحن السريع PD وQC3.0 مع حماية ذكية للبطارية وشاشة LED لعرض النسبة.',
-      visual: 'powerbank', active: 1, sort_order: 6
+      sizes: ['20000mAh'], colors: ['أسود مطفي', 'كحلي'],
+      desc: 'سعة حقيقية 20,000 مللي أمبير يشحن موبايلك حتى 4 مرات بسرعة فائقة 22.5W PD مع شاشة LED رقمية.',
+      specs: [['السعة', '20,000mAh حقيقية'], ['القدرة', '22.5W PD / QC3.0'], ['المنافذ', '2× USB-A + 1× Type-C']],
+      visual: 'powerbank', image_url: './assets/products/powerbank.jpg', active: 1, sort_order: 6
     },
     {
-      id: 'prd-bag-07', category: 'watches', badge: 'ضد السرقة',
-      name: 'شنطة لابتوب وظهر بيزنس مقاومة للماء + USB',
+      id: 'prd-bag-07', category: 'watches', badge: 'ضد السرقة', flash: false,
+      name: 'شنطة لابتوب وظهر بيزنس مقاومة للماء + منفذ USB',
+      brand: 'FOX Gear', rating: 4.8, reviews: 142, sold: 330,
       price: 640, old_price: 820, stock: 19,
-      sizes: ['حتى 16 بوصة'], colors: ['رمادي غامق', 'أسود'],
-      desc: 'جيب مبطن للابتوب، منفذ USB خارجي للشحن، وسوست مخفية لحماية متعلقاتك.',
-      visual: 'bag', active: 1, sort_order: 7
+      sizes: ['حتى 16 بوصة'], colors: ['رمادي فحمي', 'أسود'],
+      desc: 'تصميم بيزنس أنيق مقاوم للماء مع جيب مبطن للابتوب، منفذ USB خارجي، وسوست مخفية ضد السرقة.',
+      specs: [['المقاس', 'حتى لابتوب 16 بوصة'], ['الخامة', 'أكسفورد مقاوم للماء'], ['إضافات', 'منفذ شحن USB خارجي']],
+      visual: 'bag', image_url: './assets/products/bag.jpg', active: 1, sort_order: 7
     },
     {
-      id: 'prd-bundle-08', category: 'bundles', badge: 'عرض التوفير',
-      name: 'باقة الأناقة الذكية (ساعة AMOLED + سماعة Air Pro)',
-      price: 2150, old_price: 2650, stock: 10,
+      id: 'prd-bundle-08', category: 'bundles', badge: 'وفر 500 ج.م', flash: true,
+      name: 'باقة الأناقة الذكية VIP (ساعة AMOLED + سماعة Air Pro)',
+      brand: 'FOX Bundles', rating: 5.0, reviews: 98, sold: 215,
+      price: 2150, old_price: 2650, stock: 7,
       sizes: ['باقة كاملة'], colors: ['أسود × تيتانيوم'],
-      desc: 'وفر 500 ج.م واحصل على الساعة الذكية والسماعة اللاسلكية معاً + شحن مجاني!',
-      visual: 'bundle', active: 1, sort_order: 8
+      desc: 'باقة هدايا فاخرة تجمع الساعة الذكية FOX Pro AMOLED مع السماعة اللاسلكية ANC في علبة فخمة + شحن مجاني!',
+      specs: [['المحتويات', 'ساعة AMOLED + سماعة ANC'], ['التغليف', 'بوكس هدايا فاخر'], ['الشحن', 'شحن مجاني لكل المحافظات']],
+      visual: 'bundle', image_url: './assets/products/bundle.jpg', active: 1, sort_order: 8
     }
   ];
 
@@ -117,15 +132,30 @@
     return out;
   }
 
+  // Enrich cloud products with local studio photo & ratings if older doc lacked them
+  function enrichProduct(p) {
+    const seed = SEED_PRODUCTS.find(s => s.id === p.id);
+    return {
+      ...(seed || {}),
+      ...p,
+      image_url: p.image_url || seed?.image_url || `./assets/products/${p.visual || 'hoodie'}.jpg`,
+      rating: p.rating || seed?.rating || 4.8,
+      reviews: p.reviews || seed?.reviews || 85,
+      brand: p.brand || seed?.brand || 'FOX Store',
+      specs: p.specs || seed?.specs || [],
+    };
+  }
+
   window.FOX_COMMERCE_API = {
     ADMIN_PIN,
+    SEED_PRODUCTS,
     async getProducts(includeHidden = false) {
       let list = await fbList('fox_commerce_products');
       if (!list.length) {
         list = SEED_PRODUCTS;
         await Promise.all(list.map(p => fbPut('fox_commerce_products', p.id, p).catch(() => {})));
       }
-      list.sort((a, b) => (a.sort_order || 99) - (b.sort_order || 99));
+      list = list.map(enrichProduct).sort((a, b) => (a.sort_order || 99) - (b.sort_order || 99));
       return includeHidden ? list : list.filter(p => p.active !== 0);
     },
     async saveProduct(p) {
