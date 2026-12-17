@@ -6,7 +6,53 @@
   <title>FOX Market | متجر فوكس الرسمي — تسوق أونلاين</title>
   <meta name="description" content="متجر FOX Market الرسمي للتسوق أونلاين في مصر — أزياء، ساعات ذكية، إلكترونيات وباقات VIP مع ربط مباشر بمخزون FOX POS ودفع عند الاستلام وفودافون كاش وإنستا باي." />
   <link rel="icon" type="image/jpeg" href="./assets/fox-logo.jpg" />
-  <link rel="stylesheet" href="./css/marketplace.css?v=8.0" />
+  <link rel="stylesheet" href="./css/marketplace.css?v=8.5" />
+  <style>
+    html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+    input, select, textarea { min-width: 0; max-width: 100%; }
+    img { max-width: 100%; }
+    .mob-filter-toggle { display: none; }
+    @media (max-width: 960px) {
+      .container { padding: 0 12px !important; width: 100% !important; max-width: 100% !important; }
+      .mp-row1 { gap: 8px !important; padding: 9px 0 !important; flex-wrap: wrap !important; }
+      .brand-sub, .deliver-btn, #trackOpenBtn { display: none !important; }
+      .brand-title { font-size: 16px !important; }
+      .mp-actions { margin-right: auto; gap: 5px !important; }
+      .hdr-btn { padding: 6px 9px !important; font-size: 11.5px !important; }
+      .mega-search { order: 3; width: 100% !important; min-width: 0 !important; flex: 1 0 100% !important; }
+      .mega-search select { display: none !important; }
+      .mega-search input { width: 100% !important; padding: 9px 11px !important; font-size: 13px !important; }
+      .mp-subnav-inner { scrollbar-width: none; }
+      .mp-subnav-inner::-webkit-scrollbar { display: none; }
+      .hero-layout { grid-template-columns: 1fr !important; }
+      .carousel { padding: 18px 14px 36px !important; min-height: auto !important; }
+      .slide-img { width: 100% !important; max-width: 260px !important; height: 170px !important; }
+      .slide h1 { font-size: 20px !important; }
+      /* FIX: Prevent .filter-panel from sticking/overlapping products on mobile! */
+      .mp-layout { grid-template-columns: 1fr !important; display: block !important; }
+      .filter-panel { position: static !important; top: auto !important; max-height: none !important; display: none; margin-bottom: 14px !important; }
+      .filter-panel.mob-open { display: block !important; }
+      .mob-filter-toggle { display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); font-family: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer; margin-bottom: 10px; }
+      .prod-grid, .flash-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .prod-card { padding: 10px !important; }
+      .prod-card h3 { font-size: 13px !important; }
+    }
+    @media (max-width: 400px) {
+      .prod-grid, .flash-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const fp = document.querySelector('.filter-panel');
+      if (fp) {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'mob-filter-toggle';
+        btn.innerHTML = '☰ تصفية المنتجات ونطاق السعر';
+        btn.onclick = () => fp.classList.toggle('mob-open');
+        fp.parentNode.insertBefore(btn, fp);
+      }
+    });
+  </script>
 </head>
 <body>
 
